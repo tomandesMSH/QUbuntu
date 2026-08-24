@@ -7,6 +7,6 @@ server_mac: ""         # Server MAC address, (used for WOL): //://://://://:// -
 broadcast_ip: ""       # Broadcast address only used for WOL: 192.168.0.// -  To display, run " ip -4 addr show {eno1/wlo1/docker0} " (explained above)
 
 
-casaos_port: "80"        # CasaOS web port - Usually 80
-jellyfin_port: "8096"      # Jellyfin web port - Usually 8096
+casaos_port: "80"        # CasaOS web port - Usually 80 (Change it to a different service, if preffered.)
+jellyfin_port: "8096"      # Jellyfin web port - Usually 8096 (Change it to a different service, if preffered.)
 router_url: "http://192.168.0.1/" # Router admin page. - Usually http://192.168.0.1/

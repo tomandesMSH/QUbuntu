@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QUbuntu</title>
+
+    <style>
+        :root {
+            --background: #111111;
+            --text: #eeeeee;
+            --muted: #999999;
+            --border: #2a2a2a;
+            --accent: #e95420;
+            --accent-hover: #ff6b35;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .container {
+            width: min(900px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+
+        nav {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a:not(.logo) {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:not(.logo):hover {
+            color: var(--text);
+        }
+
+        /* Hero */
+
+        .hero {
+            padding: 110px 0 100px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(48px, 9vw, 82px);
+            line-height: 1;
+            letter-spacing: -4px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 24px 0 30px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .button.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .button:hover {
+            border-color: #555;
+        }
+
+        .button.primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        /* Sections */
+
+        section {
+            padding: 65px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        section h2 {
+            margin: 0 0 35px;
+            font-size: 24px;
+        }
+
+        /* Features */
+
+        .feature {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 30px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feature:first-of-type {
+            border-top: 1px solid var(--border);
+        }
+
+        .feature-name {
+            font-weight: bold;
+        }
+
+        .feature-description {
+            color: var(--muted);
+        }
+
+        /* Setup */
+
+        .steps {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .steps li {
+            margin: 12px 0;
+            color: var(--muted);
+        }
+
+        .steps strong {
+            color: var(--text);
+        }
+
+        pre {
+            margin: 30px 0 0;
+            padding: 18px;
+            overflow-x: auto;
+            background: #0b0b0b;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            color: #cccccc;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 14px;
+        }
+
+        /* Footer */
+
+        footer {
+            padding: 40px 0;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        footer a {
+            color: var(--muted);
+        }
+
+        footer a:hover {
+            color: var(--text);
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 28px, 900px);
+            }
+
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .feature {
+                display: block;
+            }
+
+            .feature-name {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <nav>
+            <a href="#" class="logo">Q<span>U</span>buntu</a>
+
+            <a
+                href="https://github.com/tomandesMSH/QUbuntu-pub"
+                target="_blank"
+                rel="noopener"
+            >
+                Visit on GitHub
+            </a>
+        </nav>
+
+
+        <main>
+
+            <header class="hero">
+                <h1>Q<span>U</span>buntu</h1>
+
+                <p>
+                    <strong>Q</strong>uickly access everything related to your <strong>Ubuntu</strong> Server.
+                    A small Python utility for booting, connecting, and
+                    managing your server. 
+                    So you never have to touch the actual server again.
+                </p>
+
+                <div class="buttons">
+                    <a
+                        class="button primary"
+                        href="https://github.com/tomandesMSH/QUbuntu-pub"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        View on GitHub
+                    </a>
+
+                    <a class="button" href="#setup">
+                        Get started
+                    </a>
+                </div>
+            </header>
+
+
+            <section id="features">
+                <h2>Features</h2>
+
+                <div class="feature">
+                    <div class="feature-name">Server Boot</div>
+                    <div class="feature-description">
+                        Sends a WoL "Magic" packet to wake your server. [Assuming WoL is Enabled on Server]
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-name">Connect SSH</div>
+                    <div class="feature-description">
+                        Opens an SSH session using your configured user and IP.
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-name">CasaOS</div>
+                    <div class="feature-description">
+                        Opens your CasaOS web interface. [If you are not using CasaOS, change it to a different website]
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-name">Jellyfin</div>
+                    <div class="feature-description">
+                        Opens your Jellyfin web interface. [If you are not using JF, change it to a different website]
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-name">Router</div>
+                    <div class="feature-description">
+                        Opens your router's administration page.
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-name">Power-off</div>
+                    <div class="feature-description">
+                        Shuts your server down remotely over SSH.
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="setup">
+                <h2>Setup</h2>
+
+                <ol class="steps">
+                    <li>
+                        <strong>Clone or download</strong> the repository.
+                    </li>
+
+                    <li>
+                        <strong>Edit <code>config.yaml</code></strong>
+                        and fill in your server details.
+                    </li>
+
+                    <li>
+                        <strong>Install PyYAML</strong> if you don't already
+                        have it.
+                    </li>
+
+                    <li>
+                        <strong>Run <code>QUbuntu.py</code></strong>.
+                    </li>
+                </ol>
+
+                <pre><code>pip install pyyaml
+python QUbuntu.py</code></pre>
+            </section>
+
+
+            <section>
+                <h2>Requirements</h2>
+
+                <p style="color: var(--muted);">
+                    Python 3, PyYAML, and an OpenSSH client registered on PATH.
+                </p>
+            </section>
+
+        </main>
+
+
+        <footer>
+            QUbuntu ·
+            <a
+                href="https://github.com/tomandesMSH"
+                target="_blank"
+                rel="noopener"
+            >
+                tomandesMSH
+            </a>
+        </footer>
+
+    </div>
+
+</body>
+</html>
