@@ -28,22 +28,22 @@ ROUTER_URL = config["router_url"]
 
 
 def connect_ssh():
-    print(f"\nConnecting to {SSH_USER}@{SSH_IP} via SSH...\n")
+    print(f"Connecting to {SSH_USER}@{SSH_IP} via SSH...\n")
     try:
         subprocess.run(["ssh", f"{SSH_USER}@{SSH_IP}"])
     except FileNotFoundError:
         print("Error: 'ssh' command not found. Make sure OpenSSH client is installed.")
     except KeyboardInterrupt:
-        print("\nSSH session interrupted.")
+        print("SSH session interrupted.")
 
 
 def open_url(url, name):
-    print(f"\nOpening {name} at {url} ...")
+    print(f"Opening {name} at {url} ...")
     webbrowser.open(url)
 
 
 def server_boot():
-    print(f"\nSending Magic Packet to {SERVER_MAC} via {BROADCAST_IP}...")
+    print(f"Sending Magic Packet to {SERVER_MAC} via {BROADCAST_IP}...")
     try:
         # Build raw magic packet payload
         mac_bytes = bytes.fromhex(SERVER_MAC.replace(":", "").replace("-", ""))
@@ -60,19 +60,19 @@ def server_boot():
 
 
 def server_power_off():
-    print(f"\nSending power-off command to {SSH_USER}@{SSH_IP}...")
+    print(f"Sending power-off command to {SSH_USER}@{SSH_IP}...")
     try:
         subprocess.run(["ssh", "-t", f"{SSH_USER}@{SSH_IP}", "sudo shutdown -h now"], check=True)
     except subprocess.CalledProcessError as e:
-        print(f"\nFailed to shut down server. (exit code {e.returncode})")
+        print(f"Failed to shut down server. (exit code {e.returncode})")
     except FileNotFoundError:
         print("Error: 'ssh' command not found.")
     except KeyboardInterrupt:
-        print("\nOperation cancelled.")
+        print("Operation cancelled.")
 
 
 def show_menu():
-    print("\nQUbuntu: Quickly access everything related to your Ubuntu Server")
+    print("QUbuntu: Quickly access everything related to your Ubuntu Server")
     print(f"""
 
 0. Server Boot
