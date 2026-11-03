@@ -1,14 +1,15 @@
 import subprocess
 import webbrowser
 import sys
-import getpass
 import socket
 import os
 
 try:
     import yaml
 except ImportError:
-    sys.exit("Missing dependency: pyyaml. Install it with:\n    pip install pyyaml")
+    print("Missing dependency: pyyaml. Installing it now...")
+    subprocess.run([sys.executable, "-m", "pip", "install", "pyyaml"], check=True)
+    import yaml
 
 # edit config.yaml before running⚠️️
 
