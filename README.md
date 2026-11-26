@@ -26,10 +26,10 @@ pip install pyyaml
 ## Setup process
 
 1. Clone, download repository.
-2. Edit config.yaml and fill in your details:
+2. Copy `config.yaml` to `config.local.yaml` and fill in your details there (the local file is gitignored, so your server info never gets committed):
 3. Run QUbuntu.py
 
 ## Additional notes
 
 - **Server Boot** requires **Wake-on-LAN** to be enabled in your server's BIOS/UEFI and network interface settings, duh.
-- Both `config.yaml` and `QUbuntu.py` must stay in the same directory.
+- The config file (`config.local.yaml`, or `config.yaml` as a fallback) and `QUbuntu.py` must stay in the same directory.

@@ -11,9 +11,13 @@ except ImportError:
     subprocess.run([sys.executable, "-m", "pip", "install", "pyyaml"], check=True)
     import yaml
 
-# edit config.yaml before running⚠️️
+# copy config.yaml to config.local.yaml and edit it before running⚠️️
 
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.yaml")
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# config.local.yaml (gitignored) takes precedence over the committed template
+CONFIG_PATH = os.path.join(_HERE, "config.local.yaml")
+if not os.path.exists(CONFIG_PATH):
+    CONFIG_PATH = os.path.join(_HERE, "config.yaml")
 
 with open(CONFIG_PATH, "r") as f:
     config = yaml.safe_load(f)
